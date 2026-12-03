@@ -1,0 +1,9 @@
+made by src/06_models.py
+source: data/derived/scored_merged.csv
+n: 200; Successful: 68
+AUC(b) [log_goal + country_US + year dummies]: 0.597538
+AUC(c) [b + p_mean/100]: 0.718806
+delta AUC = AUC(c) - AUC(b): 0.121268
+95% bootstrap CI (2.5th, 97.5th percentile): [0.050507, 0.195783]
+bootstrap: 1000 resamples of rows, numpy default_rng(42).integers(0, n, n), AUCs recomputed on pooled out-of-fold predictions (no refit)
+bootstrap resamples with only one class (AUC undefined, left out): 0

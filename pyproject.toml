@@ -1,0 +1,12 @@
+[project]
+name = "progetto-predefinito"
+version = "0.1.0"
+requires-python = ">=3.15"
+dependencies = [
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "openpyxl>=3.1.5",
+    "pandas>=3.1.1",
+    "scipy>=1.18.1",
+    "statsmodels>=0.15.0",
+]

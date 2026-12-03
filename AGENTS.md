@@ -1,0 +1,13 @@
+- Never modify anything in data/raw/.
+- After every filter, merge or drop, print the number of rows and the reason.
+- Every number in a write-up comes from a file in results/; name the script that made it.
+- Follow plan.md. Ask before changing anything in it, and list every analysis choice you make.
+- Fix random seeds, and log the prompt, output and model name of every model call.
+- No causal claims unless the design supports them. Say "I am not sure" when you are not.
+- Never open, read or print data/derived/sample_text.csv or the name and desc columns. Never send project text to a hosted model, except the Google AI Studio model named in plan.md Amendment 3, through src/04_score.py run by me. Never open .env or print the API key. Numeric columns and numeric results are fine to read and analyse.
+- Never say a file contains something (a date, a number, a section) without printing it first to show it.
+- Use only data/derived/sample_numeric_clean.csv and files derived from it by the scripts in src/ (such as data/derived/scored_merged.csv) for analysis. Never re-run src/01_sample.py.
+- Every QC check must test something that could fail. Never compare a column with itself.
+- After editing a script, re-run it and re-print its output before saying it works.
+- Before any analysis read data/README.md; it describes every column and unit. Never infer a column's meaning from its name.
+- Never run src/04_score.py or any script that reads sample_text.csv; I run those myself.

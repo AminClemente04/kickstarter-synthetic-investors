@@ -1,0 +1,22 @@
+log: data/derived/scores_log.jsonl
+log lines read: 768; not valid JSON (skipped): 0
+lines with event == 'call': 736 (dropped 32: other events, e.g. retry_429)
+calls with call_ok true: 600 (dropped 136: failed calls)
+model versions among call_ok answers (model, model_api_version, model_returned): count
+  ('gemini-3.5-flash-lite', '3.5-flash-lite-07-2026', 'gemini-3.5-flash-lite'): 600
+model version check: PASS (one version for every answer)
+(row_id, persona) pairs after keeping the last call_ok line: 600 (dropped 0: earlier duplicates of the same pair)
+row_ids in data/derived/scored_ids.csv: 200; unique: 200
+rows in data/derived/sample_numeric_clean.csv: 3000
+projects after merging scored_ids with numeric file on row_id: 200 (dropped 0: row_id not in numeric file)
+projects in the log but not in scored_ids (ignored): 0
+  projects with no answer for growth: 0
+  projects with no answer for cautious: 0
+  projects with no answer for social_impact: 0
+projects after dropping those with any missing answer: 200 (dropped 0)
+  projects with an unparseable answer for growth: 0
+  projects with an unparseable answer for cautious: 0
+  projects with an unparseable answer for social_impact: 0
+projects after dropping those with any unparseable answer: 200 (dropped 0)
+final projects: 200; columns: 15
+written: data/derived/scored_merged.csv

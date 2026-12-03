@@ -1,0 +1,38 @@
+source: data/derived/sample_numeric_clean.csv; rows read: 3000
+
+[1] Row count: 3000
+[2] Failed: 2043 rows = 68.1%
+[2] Successful: 957 rows = 31.9%
+
+[3] goal: min=1.00 median=5000.00 max=50000000.00
+[3] missing goal: 0
+[3] goal > 1,000,000: 2 rows
+[3] rows with goal < 1: 0 (row_id list: [])
+
+[4] country shares:
+[4] US: 2562 rows = 85.4%
+[4] GB: 223 rows = 7.4%
+[4] CA: 113 rows = 3.8%
+[4] AU: 51 rows = 1.7%
+[4] NL: 20 rows = 0.7%
+[4] NZ: 13 rows = 0.4%
+[4] IE: 6 rows = 0.2%
+[4] DK: 6 rows = 0.2%
+[4] SE: 5 rows = 0.2%
+[4] NO: 1 rows = 0.0%
+
+[5] created_at read as datetime
+[5] projects per year:
+[5] 2009: 15
+[5] 2010: 124
+[5] 2011: 342
+[5] 2012: 514
+[5] 2013: 566
+[5] 2014: 1023
+[5] 2015: 416
+
+[6] disable_communication values:
+[6] value=False: 2988
+[6] value=True: 12
+[6] missing values per column:
+[6] none

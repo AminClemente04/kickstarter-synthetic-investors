@@ -1,0 +1,41 @@
+[robustness check, decided after seeing results] made by src/07_robustness.py; see plan.md NOTE of 27 November 2026, 18:29 CET
+[robustness check, decided after seeing results] these checks do not change the decision rule of Amendment 1
+[robustness check, decided after seeing results]
+[robustness check, decided after seeing results] === data (loaded with src/06_models.py load()) ===
+[robustness check, decided after seeing results] source: data/derived/scored_merged.csv
+[robustness check, decided after seeing results] rows read: 200
+[robustness check, decided after seeing results] rows used (no row dropped in this script): 200
+[robustness check, decided after seeing results] Successful: 68; Failed: 132
+[robustness check, decided after seeing results] country: US 172; Other 28
+[robustness check, decided after seeing results] year group counts: 2009-2012 59, 2013 48, 2014 71, 2015 22
+[robustness check, decided after seeing results] merge currency on row_id: rows 200 -> 200 (reason: add currency column; one-to-one, no row should be added or lost)
+[robustness check, decided after seeing results] main analysis recomputed: n 200; Successful 68; AUC(b) 0.597538; AUC(c) 0.718806; delta AUC 0.121268
+[robustness check, decided after seeing results] QC: delta 0.121268 and seed-42 1000-resample CI [0.050507, 0.195783] match results/06_delta_auc.txt (0.121268, [0.050507, 0.195783]): PASS
+[robustness check, decided after seeing results]
+[robustness check, decided after seeing results] === (a) percentile 95% CI of delta AUC, 10000 resamples, no refit, seeds [1, 2, 3, 4, 5, 42] ===
+[robustness check, decided after seeing results] delta AUC point estimate (same for every seed): 0.121268
+[robustness check, decided after seeing results] seed 1: lower 0.051965; upper 0.193714; resamples with one class left out: 0
+[robustness check, decided after seeing results] seed 2: lower 0.049588; upper 0.192694; resamples with one class left out: 0
+[robustness check, decided after seeing results] seed 3: lower 0.050515; upper 0.194942; resamples with one class left out: 0
+[robustness check, decided after seeing results] seed 4: lower 0.050714; upper 0.195601; resamples with one class left out: 0
+[robustness check, decided after seeing results] seed 5: lower 0.050769; upper 0.192980; resamples with one class left out: 0
+[robustness check, decided after seeing results] seed 42: lower 0.049285; upper 0.193277; resamples with one class left out: 0
+[robustness check, decided after seeing results]
+[robustness check, decided after seeing results] === (b) refit bootstrap: 500 resamples, default_rng(42); folds redrawn over distinct projects; models (b) and (c) refitted ===
+[robustness check, decided after seeing results] resamples used: 500 of 500; left out because a Logit fit raised an error: 0
+[robustness check, decided after seeing results] fits in used resamples: 5000; not converged: 364; with warnings: 364
+[robustness check, decided after seeing results] mean delta AUC: 0.119366
+[robustness check, decided after seeing results] 2.5th percentile: 0.028344; 97.5th percentile: 0.241006
+[robustness check, decided after seeing results]
+[robustness check, decided after seeing results] === (c) currency == "USD" only; country dropped from the models ===
+[robustness check, decided after seeing results] country by currency (all rows): AUD/AU 7; CAD/CA 6; DKK/DK 1; GBP/GB 13; NZD/NZ 1; USD/US 172
+[robustness check, decided after seeing results] filter currency == "USD": rows 200 -> 172 (reason: keep only goals in USD)
+[robustness check, decided after seeing results] n 172; Successful 60; Failed 112
+[robustness check, decided after seeing results] year group counts: 2009-2012 58, 2013 42, 2014 56, 2015 16
+[robustness check, decided after seeing results] fold sizes (Failed / Successful): fold 0: 23/12, fold 1: 23/12, fold 2: 22/12, fold 3: 22/12, fold 4: 22/12
+[robustness check, decided after seeing results] AUC (a): 0.605134   [QC rank AUC == pairwise AUC: PASS]
+[robustness check, decided after seeing results] AUC (b): 0.594643   [QC rank AUC == pairwise AUC: PASS]
+[robustness check, decided after seeing results] AUC (c): 0.727530   [QC rank AUC == pairwise AUC: PASS]
+[robustness check, decided after seeing results] Logit fits: 10; not converged: 0; with warnings: 0
+[robustness check, decided after seeing results] delta AUC = AUC(c) - AUC(b): 0.132887
+[robustness check, decided after seeing results] 95% bootstrap CI (1000 resamples, default_rng(42), no refit): [0.055412, 0.214361]; resamples with one class left out: 0

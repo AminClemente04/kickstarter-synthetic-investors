@@ -1,0 +1,5 @@
+source: data/derived/sample_numeric_clean.csv
+rows: 3000
+Successful: 957
+AUC (score = -goal, rank-based): 0.608877
+QC rank AUC == pairwise AUC (0.608877): PASS

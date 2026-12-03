@@ -1,0 +1,4 @@
+persona,model,n,auc,auc_minus_auc_b,n_fits,n_not_converged,n_fits_with_warnings
+growth,b + p_growth/100,200,0.6980837789661319,0.10054590017825316,5,0,0
+cautious,b + p_cautious/100,200,0.674520944741533,0.07698306595365423,5,0,0
+social_impact,b + p_social_impact/100,200,0.7245432263814616,0.12700534759358284,5,0,0

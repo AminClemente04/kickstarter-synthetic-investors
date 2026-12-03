@@ -1,0 +1,6 @@
+model,description,rows,n,n_successful,auc,n_fits,n_not_converged,n_fits_with_warnings
+a,goal alone; score = -goal (no fitted model),"scored, pooled 5-fold out-of-fold",200,68,0.6312388591800356,0,0,0
+a_logit_secondary,"secondary, not in plan.md: Logit on log_goal (not model a)","scored, pooled 5-fold out-of-fold",200,68,0.6265040106951871,5,0,0
+b,Logit: log_goal + country_US + year dummies,"scored, pooled 5-fold out-of-fold",200,68,0.5975378787878788,5,0,0
+c,Logit: b + p_mean/100,"scored, pooled 5-fold out-of-fold",200,68,0.7188057040998217,5,0,0
+a_all_rows,goal alone; score = -goal (no fitted model),"all rows of scored_merged.csv, no folds",200,68,0.6312388591800356,0,0,0

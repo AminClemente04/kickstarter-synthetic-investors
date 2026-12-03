@@ -1,0 +1,14 @@
+made by src/06_models.py
+source: data/derived/scored_merged.csv
+n projects: 200
+share invest == yes, growth: 0.195000
+share invest == yes, cautious: 0.195000
+share invest == yes, social_impact: 0.730000
+pairwise agreement growth vs cautious: 0.810000
+pairwise agreement growth vs social_impact: 0.385000
+pairwise agreement cautious vs social_impact: 0.415000
+mean pairwise agreement (main measure): 0.536667
+share of projects where all three agree: 0.305000
+Fleiss' kappa (statsmodels aggregate_raters + fleiss_kappa, method='fleiss'): 0.009783
+QC mean pairwise agreement == per-project formula: PASS
+QC Fleiss' kappa == hand formula (0.009783): PASS

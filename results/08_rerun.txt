@@ -1,0 +1,37 @@
+input: data/derived/scored_merged.csv; rows read: 200
+checks passed: unique row_id, outcome in {Successful, Failed}, goal > 0, invest yes/no, p in 0-100, p_mean equals mean of the three p columns
+outcome: Successful = 68, Failed = 132
+projects with created_at year outside 2009-2015: 0 (none dropped; the script stops if any)
+country: US = 172, Other = 28
+year group: 2009-2012 = 59, 2013 = 48, 2014 = 71, 2015 = 22
+folds (n, Successful): 0: (41, 14); 1: (41, 14); 2: (40, 14); 3: (39, 13); 4: (39, 13)
+
+== Main test: 5-fold stratified CV, pooled out-of-fold predictions ==
+projects in analysis: 200
+AUC (a) goal alone (log goal):                0.6265
+AUC (b) log goal + country + year group:      0.5975
+AUC (c) b + main score (p_mean):              0.7188
+delta AUC = AUC(c) - AUC(b):                  0.1213
+95% bootstrap CI (percentile, 1000 resamples used, 0 skipped as one-class): [0.0505, 0.1958]
+
+decision rule inputs: goal-alone AUC < 0.60? False; delta AUC > 0.05? True; CI includes 0.05? False
+
+== Agreement of the three personas' yes/no answers ==
+yes count per persona: growth = 39, cautious = 39, social_impact = 146
+pairwise agreement growth-cautious: 0.8100
+pairwise agreement growth-social_impact: 0.3850
+pairwise agreement cautious-social_impact: 0.4150
+mean pairwise agreement:   0.5367
+share where all three agree: 0.3050 (61 of 200)
+Fleiss' kappa:             0.0098 (statsmodels: 0.0098)
+
+== Choices not fixed by plan.md ==
+- model (a) uses natural log of goal (plan.md says 'goal alone'); goal is in each project's own currency, not converted (data/README.md)
+- logistic regression: unpenalised MLE with intercept (statsmodels Logit, Newton), no feature scaling
+- country: indicator US = 1, every other code = 0 (Other)
+- year: calendar year of created_at as written in the file (timezone unknown), groups 2009-2012 / 2013 / 2014 / 2015, dummy coded with 2009-2012 as reference
+- main score enters model (c) linearly on its 0-100 scale
+- folds: rows sorted by row_id; one default_rng(42) used first for Failed then for Successful; position in the permuted order mod 5
+- bootstrap: resample the 200 pooled out-of-fold predictions with a separate default_rng(42); models not refitted; one-class resamples skipped; percentile 2.5/97.5 CI
+- AUC: Mann-Whitney with ties counted 1/2
+- agreement uses the invest yes/no answers; mean pairwise agreement = mean of the three pairwise agreement rates
