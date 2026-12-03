@@ -8,14 +8,23 @@ Individual AI project for 20595 Business Analytics (Bocconi University), idea 11
 
 On 200 randomly chosen projects (created 2009-2015), three model investors (growth, cautious and social-impact personas of `gemini-3.5-flash-lite`) raised the cross-validated AUC of a logistic model with goal, country and year from 0.598 to 0.719 (delta AUC 0.121, 95% CI [0.0505, 0.196]). By the decision rule written before any score existed, my theory that the investors add only a little is **rejected**. Robustness checks decided afterwards show that the gain is clearly above 0 but not robustly above the 0.05 threshold. Full details, limits and verification are in the report.
 
-## What to read
+## Where to find each part
+
+| Required part | Where |
+|---|---|
+| **Code** of the agents | [`src/`](src) (every script, numbered in the order it runs), [`tests/`](tests), [`check/`](check); the agents' instructions in [`AGENTS.md`](AGENTS.md) and [`CLAUDE.md`](CLAUDE.md); the persona prompts and model settings in [`codebook.md`](codebook.md) |
+| **README** | this file |
+| **Error analysis** | [`error_analysis.md`](error_analysis.md): every error, where it was, how I found it and analysed it, and its effect. Day-by-day record in [`mistakes.md`](mistakes.md) |
+| **Reflection** (one page) | [`reflection.md`](reflection.md) |
+
+Also:
 
 | File | What it is |
 |---|---|
-| [`report.md`](report.md) | The final write-up: question, theory, method, results, verdict, robustness, limits, reflection, verification |
-| [`mistakes.md`](mistakes.md) | Where the coding agents went wrong, and how I found out |
+| [`report.md`](report.md) | The full analysis: question, theory, method, results, verdict, robustness, limits, verification |
 | [`plan.md`](plan.md) | Question, theory, dated prediction and every dated amendment and note, written before the results they concern |
 | [`docs/verification_log.xlsx`](docs/verification_log.xlsx) | Every check: what, how, against what, by whom, and the outcome |
+| [`results/`](results) | Every table and figure, each made by one script |
 
 ## Repository layout
 
@@ -29,6 +38,8 @@ data/README.md       every column, its meaning and units
 data/derived/        numeric files made by the scripts (no project text)
 src/                 code, numbered in the order it runs
 tests/               tests run on made-up data
+error_analysis.md    errors: where, how found, how analysed
+reflection.md        one-page reflection
 check/               check_by_hand.py: headline numbers recomputed outside the agent
 results/             every table and figure, each made by one script
 docs/                verification log
@@ -69,4 +80,4 @@ Model answers depend on the model version (`3.5-flash-lite-07-2026` in this run)
 
 ## Use of AI
 
-Code was written by coding agents (OpenCode, then Claude Code) under the rules in `AGENTS.md`; every change to `plan.md` was authorised and dated. Investor scores come from `gemini-3.5-flash-lite` via Google AI Studio's free tier. The report was drafted with Claude Code and edited with the help of Claude (chat). How each output was checked is in `docs/verification_log.xlsx`.
+Code was written by coding agents (OpenCode, then Claude Code) under the rules in `AGENTS.md`; every change to `plan.md` was authorised and dated. Investor scores come from `gemini-3.5-flash-lite` via Google AI Studio's free tier. The report was drafted with Claude Code and edited with the help of Claude (chat); error_analysis.md and reflection.md were drafted with Claude (chat) from the project records and reviewed by me. How each output was checked is in `docs/verification_log.xlsx`.
